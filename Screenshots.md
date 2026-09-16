@@ -50,4 +50,7 @@ foot -w 104x24 -f "monospace:size=13" -e sh -c '
 Notes that save time: the panel is a layer surface, so `hyprctl clients` will not list it — find it by diffing a capture with the panel open against one with it closed (`magick a.png b.png -compose difference -composite -threshold 8% -format "%@" info:` returns its bounding box). And after replacing files in the plugin directory by hand, the running shell can keep the old QML in memory: `omarchy-shell shell rescanPlugins`, or `omarchy-restart-shell` when that is not enough.
 
 > [!NOTE]
-> The repository's own `preview.png` and the README hero were captured from an **older build** — its second preset chip reads `Off (floor)` where the current build reads `Floor`. The screenshots on this wiki are from the current code.
+> The repository's `preview.png` (the README hero) and the images under
+> `docs/images/` were refreshed from the same captures this wiki uses, so the repo
+> and the wiki now show the current build. Both previously showed an older build
+> whose second preset chip read `Off (floor)`.
