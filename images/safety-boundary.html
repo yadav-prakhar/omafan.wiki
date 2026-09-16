@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{background:#121212;color:#e8e8e8;font-family:system-ui,sans-serif;margin:0;padding:30px}
+h1{font-size:22px;border-bottom:2px solid #ff9999;padding-bottom:8px}
+.layers{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.layer{padding:14px;border-radius:8px;border:1px solid #555}
+.layer.omafan{background:#2a1a2a;border-color:#ff9999}
+.layer.afanctl{background:#163a16;border-color:#66d4ff}
+.layer.kernel{background:#333;border-color:#888}
+</style></head><body>
+<h1>Safety — Privilege Boundary (DESIGN §8)</h1>
+<div class="layers">
+<div class="layer omafan"><strong>omafan plugin</strong> — no /sys, no sudo, no udev, no polkit. Only sends commands to afanctl.</div>
+<div class="layer afanctl"><strong>afanctl daemon (root)</strong> — owns /sys via polkit rule 49-afanctl.rules (status / observe / curve / hold to wheel in local session).</div>
+<div style="text-align:center;color:#666;font-size:14px">↑ pkexec path only (ax=write) ↑</div>
+<div class="layer kernel"><strong>/sys / kernel fan driver</strong> — never touched by omafan. Source of truth for afanctl.</div>
+</div>
+<div style="margin-top:14px;font-size:12px;color:#777">omafan writes ONLY inside plugin dir + bindings block + hw.json cache + shell.json (shell command).</div>
+</body></html>

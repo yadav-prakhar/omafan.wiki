@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{background:#121212;color:#e8e8e8;font-family:system-ui,sans-serif;margin:0;padding:30px}
+h1{font-size:22px;border-bottom:2px solid #ffcc66;padding-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.chip{background:#2a2a3a;border:1px solid #555;border-radius:8px;padding:14px;text-align:center}
+.chip.selected{border-color:#ffcc66;background:#3a3325}
+.slider{margin-top:14px;background:#222;padding:12px;border-radius:8px;border:1px solid #333}
+</style></head><body>
+<h1>Panel Layout — 2×3 Preset Grid (DESIGN §6.2 correction)</h1>
+<div style="font-size:13px;color:#aaa">Cursor treats whole 2×3 as one row (j/k navigate row, digits 1–6 direct).</div>
+<div class="grid">
+<div class="chip">1 Auto<br><span style="font-size:11px;color:#aaa">firmware</span></div>
+<div class="chip">2 Floor<br><span style="font-size:11px;color:#aaa">min 1200</span></div>
+<div class="chip selected">3 Low<br><span style="font-size:11px;color:#aaa">2700</span></div>
+<div class="chip">4 Medium<br><span style="font-size:11px;color:#aaa">4200</span></div>
+<div class="chip">5 High<br><span style="font-size:11px;color:#aaa">5700</span></div>
+<div class="chip">6 Full<br><span style="font-size:11px;color:#aaa">7200</span></div>
+</div>
+<div class="slider"><strong>RPM Slider</strong> — debounced write via pkexec; disabled when degraded/offline. Release-after-minutes timer (default 0).</div>
+<div style="margin-top:10px;font-size:11px;color:#777">Status banner + ? overlay shown. Derived from live fan band (min..max, step).</div>
+</body></html>
