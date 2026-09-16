@@ -5,33 +5,29 @@ Six components, all under `io.github.yadav-prakhar.omafan`. Exactly one of them 
 ## Component map
 
 ```mermaid
-flowchart LR
-  subgraph UI["Omarchy shell — plugin QML, user session"]
-    BW["BarWidget.qml<br/>glyph and label, click, wheel, tooltip"]
-    PN["Panel.qml<br/>presets, slider, banners, IpcHandler"]
-    KH["KeyboardHelp.qml<br/>the ? overlay"]
-    MD["Model.js<br/>pure functions, no imports, no I/O"]
-  end
-  subgraph BIN["plugin bin/ — POSIX sh, user session, no privilege"]
-    CTL["omafan-ctl<br/>the only component that talks to afanctl"]
-    KB["omafan-keybindings<br/>managed block in bindings.lua"]
-  end
-  AF["afanctl.service — root<br/>owns the fan, watchdog, auto-restore"]
-  SMC["applesmc fan<br/>/sys/devices/platform/applesmc.768"]
-  CH["Hyprland chords<br/>SUPER + ALT + T A O L M H X C"]
+flowchart TB
+  BW["BarWidget.qml<br/>bar label · click · wheel"]
+  PN["Panel.qml<br/>presets · slider · banners"]
+  KH["KeyboardHelp.qml<br/>the ? overlay"]
+  MD["Model.js<br/>pure logic, no I/O"]
+  CTL["omafan-ctl"]
+  KB["omafan-keybindings"]
+  AF["afanctl.service — root<br/>owns the fan"]
+  SMC["applesmc fan"]
+  CH["Hyprland chords"]
 
-  BW --> MD
-  PN --> MD
   BW -->|spawns| CTL
   PN -->|spawns| CTL
+  BW --> MD
+  PN --> MD
   PN -.->|"?"| KH
-  MD -->|"parse, derive, guard"| PN
-  CTL -->|"status --json, observe, hold rpm"| AF
+  CTL -->|"status --json<br/>observe · hold rpm"| AF
   AF --> SMC
-  KB --> CH -->|"omafan-ctl preset … / cycle"| CTL
+  KB --> CH
+  CH -->|"preset · cycle"| CTL
 ```
 
-**Reads and writes are the same channel.** `BarWidget.qml` and `Panel.qml` each own a Quickshell `Process` that spawns `bin/omafan-ctl`; `Model.js` never touches the outside world — it only parses status JSON and computes values. The CLI decides whether a verb needs `pkexec`.
+**Reads and writes are the same channel.** `BarWidget.qml` and `Panel.qml` each own a Quickshell `Process` that spawns `bin/omafan-ctl`; `Model.js` never touches the outside world — it only parses status JSON and computes values, so the same file is reused by the Node test harness. Everything above `afanctl.service` in the diagram runs in your own session with no privilege at all; the daemon below it is the only root-owned piece, and it is not part of this plugin.
 
 | Path | What happens |
 |---|---|
